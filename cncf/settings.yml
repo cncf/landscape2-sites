@@ -433,7 +433,7 @@ screenshot_width: 3000
 upcoming_event:
   name: "KubeCon CloudNativeCon Europe 2027"
   start: "2027-03-15"
-  end: "2027-03-18"
+  end: "2027-03-19"
   banner_url: "https://cncf.github.io/banners/events/Kubecon-EU-2027-2400x300.png"
   details_url: "https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/?utm_source=landscape&utm_campaign=KubeCon-EU-2027"
 

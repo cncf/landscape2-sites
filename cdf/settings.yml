@@ -155,6 +155,9 @@ featured_items:
       - value: incubating
         order: 2
         label: CDF Incubating
+      - value: emeritus
+        order: 3
+        label: CDF Emeritus
   - field: subcategory
     options:
       - value: Premier

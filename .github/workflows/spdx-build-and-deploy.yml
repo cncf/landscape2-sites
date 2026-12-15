@@ -1,8 +1,8 @@
 name: SPDX build and deploy
 
 on:
-  # schedule:
-  #   - cron: "0 19 * * *"
+  schedule:
+    - cron: "0 19 * * *"
   workflow_dispatch:
 
 jobs:

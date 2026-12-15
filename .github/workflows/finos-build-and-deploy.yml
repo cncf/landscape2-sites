@@ -1,8 +1,8 @@
 name: FINOS build and deploy
 
 on:
-  # schedule:
-  #   - cron: "30 3 * * *"
+  schedule:
+    - cron: "30 3 * * *"
   workflow_dispatch:
 
 jobs:

@@ -1,8 +1,8 @@
 name: LFEU build and deploy
 
 on:
-  # schedule:
-  #   - cron: "30 4 * * *"
+  schedule:
+    - cron: "30 4 * * *"
   workflow_dispatch:
 
 jobs:

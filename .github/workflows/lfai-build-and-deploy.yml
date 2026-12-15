@@ -1,8 +1,8 @@
 name: LFAI build and deploy
 
 on:
-  # schedule:
-  #   - cron: "0 15 * * *"
+  schedule:
+    - cron: "0 15 * * *"
   workflow_dispatch:
 
 jobs:

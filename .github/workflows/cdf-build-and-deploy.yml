@@ -1,8 +1,8 @@
 name: CDF build and deploy
 
 on:
-  # schedule:
-  #   - cron: "0 13 * * *"
+  schedule:
+    - cron: "0 13 * * *"
   workflow_dispatch:
 
 jobs:

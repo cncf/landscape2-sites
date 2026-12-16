@@ -20,6 +20,7 @@ jobs:
     concurrency:
       group: landscape-build-and-deploy
       queue: max
+    environment: build-and-deploy
     runs-on:
       labels: ${{ inputs.runner }}
     container:

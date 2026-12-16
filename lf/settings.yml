@@ -231,6 +231,9 @@ groups:
   - name: Umbrellas
     categories:
       - Project Group
+  - name: LF Europe Hosted Projects
+    categories:
+      - LF Europe Hosted Projects
 
 # Header (optional)
 #

@@ -15,27 +15,37 @@ on:
         required: false
         default: ubuntu-latest-16-cores
 
+permissions: {}
+
 jobs:
   build-landscape:
+    permissions:
+      contents: read
     concurrency:
       group: landscape-build-and-deploy
       queue: max
     environment: build-and-deploy
     runs-on:
       labels: ${{ inputs.runner }}
+    timeout-minutes: 60
+    env:
+      FOUNDATION: ${{ inputs.foundation }}
     container:
       image: ghcr.io/cncf/landscape2
       options: --user root
     steps:
       - name: Checkout this repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
+        with:
+          persist-credentials: false
 
       - name: Checkout landscape repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3.7.0
         with:
           repository: ${{ inputs.repository }}
           ref: ${{ inputs.repository_ref }}
           path: "./landscape"
+          persist-credentials: false
           sparse-checkout: |
             landscape.yml
             hosted_logos
@@ -44,7 +54,7 @@ jobs:
         run: apk add --update --no-progress tar
 
       - name: Setup cache
-        uses: actions/cache@v3
+        uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3.5.0
         with:
           path: /tmp/landscape-cache
           key: landscape-cache-${{ inputs.foundation }}-${{ github.sha }}-${{ github.run_id }}
@@ -59,7 +69,7 @@ jobs:
           RUST_LOG: "landscape2=trace"
         run: |
           landscape2 build \
-            --settings-file ./${{ inputs.foundation }}/settings.yml \
+            --settings-file "./${FOUNDATION}/settings.yml" \
             --data-file ./landscape/landscape.yml \
             --logos-path ./landscape/hosted_logos \
             --cache-dir /tmp/landscape-cache \
@@ -73,8 +83,8 @@ jobs:
           RUST_LOG: "landscape2=debug"
         run: |
           landscape2 build \
-            --settings-file ./${{ inputs.foundation }}/settings.yml \
-            --guide-file ./${{ inputs.foundation }}/guide.yml \
+            --settings-file "./${FOUNDATION}/settings.yml" \
+            --guide-file "./${FOUNDATION}/guide.yml" \
             --data-file ./landscape/landscape.yml \
             --logos-path ./landscape/hosted_logos \
             --cache-dir /tmp/landscape-cache \
@@ -88,9 +98,9 @@ jobs:
           RUST_LOG: "landscape2=debug"
         run: |
           landscape2 build \
-            --settings-file ./${{ inputs.foundation }}/settings.yml \
-            --guide-file ./${{ inputs.foundation }}/guide.yml \
-            --games-file ./${{ inputs.foundation }}/games.yml \
+            --settings-file "./${FOUNDATION}/settings.yml" \
+            --guide-file "./${FOUNDATION}/guide.yml" \
+            --games-file "./${FOUNDATION}/games.yml" \
             --data-file ./landscape/landscape.yml \
             --logos-path ./landscape/hosted_logos \
             --cache-dir /tmp/landscape-cache \
@@ -103,5 +113,5 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
         run: |
           landscape2 deploy s3 \
-            --bucket landscape2-${{ inputs.foundation }} \
+            --bucket "landscape2-${FOUNDATION}" \
             --landscape-dir /tmp/landscape

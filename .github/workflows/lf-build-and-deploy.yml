@@ -11,9 +11,13 @@ on:
         required: false
         default: ubuntu-latest-16-cores
 
+permissions: {}
+
 jobs:
   build-landscape:
-    uses: cncf/landscape2-sites/.github/workflows/build-and-deploy.yml@main
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build-and-deploy.yml
     with:
       foundation: lf
       repository: linuxfoundation/lf-landscape

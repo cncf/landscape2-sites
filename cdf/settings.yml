@@ -68,13 +68,6 @@ analytics:
 #       - <SUBCATEGORY1_NAME>
 #       - <SUBCATEGORY2_NAME>
 #
-categories:
-  - name: CDF Members
-    subcategories:
-      - Premier
-      - End User
-      - General
-      - Associate
 
 # Colors (optional)
 #
@@ -158,9 +151,6 @@ featured_items:
       - value: emeritus
         order: 3
         label: CDF Emeritus
-  - field: subcategory
-    options:
-      - value: Premier
 
 # Footer (optional)
 #
@@ -233,9 +223,6 @@ groups:
       - Container Registry & Build
       - DevSecOps
       - Observability and Analysis
-  - name: Members
-    categories:
-      - CDF Members
   - name: DataOps
     alias: dataops
     categories:
@@ -305,7 +292,6 @@ images:
 #
 # members_category: <CATEGORY_NAME>
 #
-members_category: CDF Members
 
 # Osano (optional)
 #
